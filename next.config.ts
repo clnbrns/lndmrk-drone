@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Images in /public are pre-compressed (max 2000px wide), so skip Vercel's image
+  // optimizer: it counted against the Hobby plan's 300k Image Optimization cache reads.
+  images: { unoptimized: true },
   async headers() {
     return [
       {
